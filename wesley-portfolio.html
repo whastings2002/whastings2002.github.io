@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wesley Hastings Portfolio</title>
+<meta name="description" content="Wesley Hastings — industrial and operations engineer. Case studies in simulation, logistics, process improvement and data work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact engineering portfolio shown to hiring managers
+   IDEA a factory route sheet: each job and project is a station on one production route
+   PICTURE the career route drawn large in the first screen, each station carrying its headline result
+   COLOUR navy #102a43 field, white, slate greys, one copper accent #c27c3e used sparingly
+   TYPE Inter Tight 700 + Inter
+   LAYOUT laptop: name and contact top, route full width beneath; phone: name, route vertical, then projects */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#16212c,#e6ebf0);--mute:light-dark(#52606d,#9aa5b1);--line:light-dark(#e1e6ec,#243241);--panel:light-dark(#f5f7fa,#121d29);--green:#102a43;--lime:#d9e2ec;--coral:#c27c3e;--coralT:light-dark(#9a5a22,#e0a66e);--greenT:light-dark(#102a43,#9fb3c8);--chip:light-dark(#e9eef3,#1f2d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:#fff}
+.hero .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero p{margin:10px 0 0;max-width:60ch;color:var(--lime);font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #486581;border-radius:8px;text-decoration:none;font-weight:600;color:#fff}
+.links a:hover,.links a:focus-visible{background:#1c3d5a;outline:none}
+.links a.pri{background:#fff;border-color:#fff;color:var(--green)}.links a.pri:hover,.links a.pri:focus-visible{background:var(--lime)}
+.route{height:200px;margin-top:20px}
+.route text{font-family:Inter,sans-serif}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Wesley Hastings</h1>
+        <p>Industrial and operations engineer (University of Michigan, 2025). I measure how work flows, model it, and use the numbers to recommend improvements.</p>
+      </div>
+      <nav class="links" aria-label="Contact">
+        <a class="pri" href="mailto:whastings2002@gmail.com">whastings2002@gmail.com</a>
+        <a href="https://www.linkedin.com/in/wesleyhastings">LinkedIn</a>
+        <a href="https://github.com/whastings2002">GitHub</a>
+      </nav>
+    </div>
+    <div class="fig route" id="route" role="img" aria-label="Career route from USPS in 2024, through the Aerialoop capstone and Lucid Motors, to iCode in 2026, each with its headline result."></div>
+  </div>
+</header>
+
+<style>
+.jump{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:none}
+.jump a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;font-weight:600;color:var(--mute);font-size:15px}
+.jump a:hover,.jump a:focus-visible{color:var(--ink);outline:none;box-shadow:inset 0 -3px 0 var(--coral)}
+</style>
+<nav class="jump" aria-label="Projects"><div class="wrap" id="jump"></div></nav>
+
+<style>
+.proj{border-bottom:1px solid var(--line)}
+.proj .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.proj:nth-of-type(even){background:var(--panel)}
+.tag{font-size:14px;color:var(--mute);margin:0 0 8px;font-weight:500}
+.proj h2{font-size:clamp(28px,3.4vw,38px)}
+.lead{font-size:17px;margin:14px 0 18px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding-top:10px;border-top:1px solid var(--line)}
+.steps b{font-family:"Inter Tight",sans-serif;font-size:15px;color:var(--greenT)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tools span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:18px}
+.figs div{border-top:3px solid var(--green);padding-top:8px}
+.figs div.hot{border-color:var(--coral)}
+.figs strong{display:block;font:700 clamp(26px,3vw,34px)/1.05 "Inter Tight",sans-serif;white-space:nowrap}
+.figs div.hot strong{color:var(--coralT)}
+.figs span{font-size:14px;color:var(--mute)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.proj:nth-of-type(odd) .card{background:var(--panel)}
+.card h3{font-size:18px;margin-bottom:12px}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(7.5em,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bar{height:20px;border-radius:4px;background:var(--green)}
+.bar.c{background:var(--coral)}
+.row .v{text-align:right}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.more h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:20px}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.mg h3{font-size:24px;margin-bottom:8px}
+.mg p{margin:0 0 14px}
+.mg .card h3{font-size:18px;margin-bottom:12px}
+.mg .steps li{grid-template-columns:minmax(0,11em) minmax(0,1fr)}
+.more{border-bottom:1px solid var(--line)}
+@media(max-width:820px){.proj .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps li{grid-template-columns:minmax(0,1fr);gap:2px}.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;order:3}}
+</style>
+
+<main id="projects"></main>
+
+<style>
+.skills .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.skills h2{font-size:clamp(28px,3.4vw,38px);grid-column:1/-1}
+.skills h3{font-size:18px;margin-bottom:8px;color:var(--greenT)}
+.skills ul{margin:0;padding-left:18px}
+.skills li{margin:4px 0}
+footer{background:var(--green);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer h2{font-size:clamp(28px,3.4vw,38px)}
+footer p{margin:8px 0 0;color:var(--lime)}
+</style>
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>Skills and certifications</h2>
+    <div><h3>Industrial engineering</h3><ul><li>Time and motion studies, standard work</li><li>Discrete-event simulation (ProModel)</li><li>Capacity and cost analysis</li><li>Lean, 5S, DMAIC, root cause analysis</li><li>Gemba walks and safety-risk review</li></ul></div>
+    <div><h3>Data and tools</h3><ul><li>Python, SQL, Excel</li><li>Apache Airflow, GitLab, DBeaver</li><li>JIRA</li><li>Tinkercad and 3D printing</li><li>Machining and DIY electronics</li></ul></div>
+    <div><h3>Certifications</h3><ul><li>Six Sigma Yellow Belt, Council for Six Sigma Certification (2025)</li><li>Physical AI and Robotics Bootcamp, Rise University (2026)</li><li>Dataquest: SQL for Data Analysis; Data Cleaning with Python (2026)</li><li>In progress: Lean Six Sigma Green Belt, PMP</li></ul></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><h2>Let's talk</h2><p>Open to industrial, manufacturing and process engineering roles.</p></div>
+    <nav class="links" aria-label="Contact again">
+      <a class="pri" href="mailto:whastings2002@gmail.com">whastings2002@gmail.com</a>
+      <a href="https://www.linkedin.com/in/wesleyhastings">LinkedIn</a>
+        <a href="https://github.com/whastings2002">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bars=(rows,unit,hot)=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="rows">${rows.map((r,i)=>`<div class="row"><span>${esc(r[0])}</span><div class="bar${i===hot?" c":""}" style="width:${(r[1]/mx*100).toFixed(1)}%"></div><span class="v num">${esc(r[2]??r[1]+unit)}</span></div>`).join("")}</div>`};
+const P=[
+{id:"aerialoop",tag:"Senior design capstone, client project · IOE 424 · Winter 2025",title:"Drone delivery network for Aerialoop",
+summary:"Aerialoop, a drone delivery startup in Ecuador, wanted to know whether drones could replace ground couriers in Samborondón for three of the country's largest delivery businesses (a supermarket chain, a pharmacy chain and a food delivery service), and how big a fleet it would take.",
+role:"One of four IOE students on a team reporting to Aerialoop's CEO and project correspondent. The team handled data collection, simulation, analysis and the final recommendation together.",
+tools:"ProModel simulation (path networks, probabilistic time distributions), Excel data tables from 10+ interviews and 8+ questionnaires, cost and carbon models, a Gantt chart to run the semester.",
+challenge:"Weather and battery recharging make drone delivery times uncertain, so an ideal-flight model would have overpromised. We modeled the city as hubs and directional flight paths in ProModel and used probabilistic, wind-dependent travel times instead of assuming ideal flights.",
+results:"The team recommended a 10-drone, 3-hub launch handling the same 626 weekly orders as 18 ground drivers, growing in phases to 13 and then 17 drones, with a pilot plan for the first hubs.",
+chips:["ProModel","Excel","Cost modeling","Carbon modeling"],
+figs:[["$154K","projected savings per year",1],["<45 min","modeled cycle time, vs 2.5+ hours",0],["~74%","projected CO₂ reduction",0],["~9 mo","projected breakeven",0]],
+card:`<h3>Same 626 weekly orders, two networks</h3>${bars([["Ground: 18 drivers",150,"2.5+ hr"],["Drones: 10 + 2 operators",45,"<45 min"]],"",1)}<h3 style="margin-top:18px">Phased rollout</h3>${bars([["Phase 1",10,"10 drones · 3 hubs"],["Phase 2",13,"13 · 5 hubs"],["Phase 3",17,"17 · 6 hubs"]],"",-1)}<p class="note">Order cycle time bars use 150 min for "2.5+ hours". Projected figures from the team's final poster.</p>`},
+{id:"usps",tag:"Industrial Engineer Intern · USPS Kansas City Processing & Distribution Center · Summer 2024",title:"Finding wasted trips in a mail network",
+summary:"A high-volume mail processing plant was running truck trips that were redundant or barely used. The goal was to find them and make a clear case for removing them.",
+role:"Industrial Engineer Intern. I built Python and SQL analysis tools, used them to identify the trips, and took part in Gemba walks on the floor with my project coach.",
+tools:"Python and SQL on transportation and operational data, and a structured Gemba walk form for safety risks.",
+challenge:"",
+results:"Identified 97 trips as candidates to cancel or consolidate, projected at about $970K in annual savings and 362,000 fewer miles.",
+chips:["Python","SQL","Gemba walks"],
+figs:[["~$970K","projected annual savings",1],["97","trips flagged to cancel or merge",0],["362,000","projected fewer miles",0]],
+card:`<h3>97 trips flagged for cancellation or consolidation</h3><div class="fig" id="trips" style="height:118px" role="img" aria-label="Grid of 97 squares, one per trip flagged"></div><p class="note">Projected figures from the internship analysis. No USPS data is shown.</p>`},
+{id:"inventory",tag:"Process improvement and operations tool · iCode San Jose Southeast · 2026",title:"Organizing and tracking thousands of robotics parts",
+summary:"Students were losing class time hunting for parts, and there was no easy way to see which robotics kits were short. The goal was to make parts faster to find and each kit's contents easy to check.",
+role:"Worked on the bin reorganization with a coworker. I ran the time studies and created the inventory web app.",
+tools:"Stopwatch time studies, 5S (sort and set in order) with labeled part-type bins, a web app on a Google Sheet, and 3D-printed bin organizers designed in Tinkercad (in progress).",
+challenge:"Some parts come in huge quantities, such as 221 connector pins per kit, and counting them one by one is slow. Parts over 25 per kit are weighed in bulk instead, with each kit's share checked within 5%. Keeping bins sorted after busy classes was the other risk, so cleanup became a 10 to 15 minute reset at the end of every session.",
+results:"Average time to find a part fell about 30% in before-and-after time studies. The app covers six kits, about 6,400 parts across roughly 120 part types each; it flags short kits and builds a reorder list that subtracts spares on hand.",
+chips:["Time studies","5S","Google Sheets","Inventory control","Tinkercad"],
+figs:[["~30%","less time to find a part",1],["~6,400","parts covered by the app",0],["6","kits",0]],
+card:`<h3>Average time to find a part</h3>${bars([["Before",100,"baseline"],["After",70,"~30% less"]],"",1)}<p class="note">Shown relative to the before average.</p><h3 style="margin-top:18px">Count or weigh: how each part is checked</h3>${bars([["1x1 connector pin",221,"weigh"],["Chain link",101,"weigh"],["1x2 connector pin",53,"weigh"],["Rubber shaft collar",32,"weigh"],["2x2 connector pin",21,"count"],["Small chassis corner",15,"count"]],"",0)}<p class="note">Required pieces per kit. Anything over 25 is weighed in bulk, which turns a long count into one weighing.</p>`},
+{id:"lucid",tag:"Fleet Services Analyst · Lucid Motors · Oct 2025 to Apr 2026",title:"Fleet data pipelines and service desk",
+summary:"The global fleet team pulled reports by hand from scattered asset and cost records, and service desk tickets for vehicle issues and new vehicle requests were mostly free text that was hard to sort.",
+role:"Fleet Services Analyst. I built and managed the data pipelines, wrote the SQL behind the fleet KPIs, and redesigned the service desk forms.",
+tools:"Apache Airflow, GitLab and DBeaver for pipelines, SQL for KPI calculations, Excel dashboards, JIRA.",
+challenge:"The service desk served fleet teams in different countries with different needs. Before restructuring the forms, I gathered input from team members in Saudi Arabia and the Netherlands.",
+results:"Managers no longer had to pull reports by hand, fleet health, cost and utilization KPIs stayed current, and tickets became easier for managers to sort and respond to.",
+chips:["SQL","Airflow","GitLab","DBeaver","Excel","JIRA"],
+figs:[],
+card:`<h3>From scattered records to live KPIs</h3><div class="fig" id="pipe" style="height:320px" role="img" aria-label="Flow: asset and cost records go through SQL and Airflow pipelines into KPI reports and dashboards"></div><p class="note">Diagram of the approach only. No company data is shown.</p>`}
+];
+const M=[
+{id:"pancheros",tag:"Course project · IOE 474 Simulation · 2025",title:"Restaurant throughput simulation",text:"Our team time-studied five order-fulfillment steps at a Pancheros restaurant in Ann Arbor, fit distributions to order data, and built a ProModel simulation comparing the current line against staffing alternatives, including adding a staff member.",card:`<h3>Mean time per step, in seconds</h3>${bars([["Order placement",15.09],["Tortilla pressing and filling",8],["Ingredient selection",22.32],["Final wrapping",5.94],["Payment",12.54]],"s",2)}<p class="note">Ingredient selection was the longest step, about 22 seconds on average.</p>`},
+{id:"robot",tag:"Robotics Program Lead · iCode San Jose Southeast · 2026",title:"Robot reliability after a failed tournament",text:"Our robot failed size inspection and broke a plastic shaft mid-competition. I reviewed what went wrong and changed how the team builds and tests. The new rule: rigorous testing, with no glossing over small faults.",card:`<h3>What failed and what's changing</h3><ul class="steps">${[["Failed size inspection","Building a reference design first, with stability and failsafes planned in"],["Plastic shaft broke, disabling a wheel","Switched to metal shafts, and added a pit kit of spares, pin removers, batteries and controllers"],["Low, inconsistent scoring","Aiming for easier driving, keeping a practice log, and tracking average score over the last 10 attempts"]].map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join("")}</ul>`}
+];
+const F=[["My role","role"],["Tools used","tools"],["Challenge","challenge"],["Results","results"]];
+document.getElementById("jump").innerHTML=P.map(p=>`<a href="#${p.id}">${esc(p.title.split(" ").slice(0,3).join(" "))}</a>`).join("")+`<a href="#more">More projects</a><a href="#skills">Skills</a>`;
+document.getElementById("projects").innerHTML=P.map(p=>`<section class="band proj" id="${p.id}"><div class="wrap"><div><p class="tag">${esc(p.tag)}</p><h2>${esc(p.title)}</h2><p class="lead">${esc(p.summary)}</p><ul class="steps">${F.filter(f=>p[f[1]]).map(f=>`<li><b>${f[0]}</b><span>${esc(p[f[1]])}</span></li>`).join("")}</ul><div class="tools">${p.chips.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div><div>${p.figs.length?`<div class="figs">${p.figs.map(f=>`<div class="${f[2]?"hot":""}"><strong>${esc(f[0])}</strong><span>${esc(f[1])}</span></div>`).join("")}</div>`:""}<div class="card">${p.card}</div></div></div></section>`).join("")
++`<section class="band more" id="more"><div class="wrap"><h2>More projects</h2><div class="mg">${M.map(m=>`<article id="${m.id}"><p class="tag">${esc(m.tag)}</p><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><div class="card">${m.card}</div></article>`).join("")}</div></div></section>`;
+
+const route=document.getElementById("route");
+const S=[["2024","USPS Kansas City","~$970K","projected savings"],["2025","Aerialoop capstone","$154K/yr","projected team savings"],["2025","Pancheros simulation","5 steps","timed and modeled"],["2025–26","Lucid Motors","Automated","fleet KPI reporting"],["2026","iCode","~30%","faster part retrieval"]];
+const drawRoute=()=>{const W=route.clientWidth;const v=W<880;const want=v?"500px":"200px";if(route.style.height!==want){route.style.height=want}const H=route.clientHeight;let g="";
+ const pts=S.map((s,i)=>v?[34,40+i*(H-120)/(S.length-1)]:[40+i*(W-80)/(S.length-1),H*.38]);
+ g+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#334e68" stroke-width="10" stroke-linecap="round"/>`;
+ g+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#9fb3c8" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+ pts.forEach((p,i)=>{const s=S[i],last=i===S.length-1;
+  g+=`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${last?"#c27c3e":"#102a43"}" stroke="#d9e2ec" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${i+1}</text>`;
+  const x=v?p[0]+34:(i===0?p[0]-22:last?p[0]+22:p[0]),a=v||i===0?"start":last?"end":"middle",y=v?p[1]-22:p[1]+44,cl=Math.max(10,Math.floor((v?W-80:(W-80)/(S.length-1)-8)/7));
+  const cut=t=>t.length>cl?t.slice(0,cl-1)+"…":t;
+  g+=`<text x="${x}" y="${v?p[1]-24:p[1]-36}" text-anchor="${a}" font-size="13" fill="#9fb3c8">${esc(s[0])}</text>`;
+  g+=`<text x="${x}" y="${y+(v?18:0)}" text-anchor="${a}" font-size="15" font-weight="600" fill="#fff">${esc(cut(s[1]))}</text>`;
+  g+=`<text x="${x}" y="${y+(v?46:30)}" text-anchor="${a}" font-family="Inter Tight,Inter,sans-serif" font-size="${v?24:Math.min(30,Math.max(20,W/34))}" font-weight="700" fill="#fff">${esc(s[2])}</text>`;
+  g+=`<text x="${x}" y="${y+(v?66:52)}" text-anchor="${a}" font-size="13" fill="#d9e2ec">${esc(cut(s[3]))}</text>`;});
+ route.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;};
+const ro=new ResizeObserver(drawRoute);ro.observe(route);
+
+const trips=document.getElementById("trips");
+const drawTrips=()=>{const W=trips.clientWidth,H=trips.clientHeight,n=97;let cols=Math.max(10,Math.floor(W/22)),rows=Math.ceil(n/cols);const sz=Math.min(Math.floor((W-2)/cols),Math.floor((H-2)/rows))-4;let g="";
+ for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols);g+=`<rect x="${1+c*(sz+4)}" y="${1+r*(sz+4)}" width="${sz}" height="${sz}" rx="3" fill="var(--greenT)"/>`}
+ trips.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;};
+const ro2=new ResizeObserver(drawTrips);ro2.observe(trips);
+
+const pipe=document.getElementById("pipe");
+const drawPipe=()=>{const W=pipe.clientWidth,H=pipe.clientHeight;const N=[["Asset and cost records","scattered sources"],["SQL in DBeaver","clean, join, calculate"],["Airflow + GitLab","scheduled, versioned"],["KPI reports","health, cost, utilization"]];
+ const v=true;let g="";const bw=v?W-40:(W-30*(N.length-1))/N.length,bh=v?(H-30)/N.length-12:84;
+ N.forEach((n,i)=>{const x=v?20:i*(bw+30),y=v?i*(bh+14):(H-bh)/2;const last=i===N.length-1;
+  g+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${last?"var(--green)":"var(--bg)"}" stroke="var(--greenT)" stroke-width="2"/>`;
+  g+=`<text x="${x+12}" y="${y+(v?bh/2-2:30)}" font-size="14" font-weight="700" fill="${last?"#fff":"var(--ink)"}">${esc(n[0])}</text><text x="${x+12}" y="${y+(v?bh/2+16:52)}" font-size="13" fill="${last?"#d9e2ec":"var(--mute)"}">${esc(n[1])}</text>`;
+  if(i<N.length-1){g+=v?`<path d="M${W/2} ${y+bh+1} v10" stroke="var(--greenT)" stroke-width="2"/>`:`<path d="M${x+bw+4} ${H/2} h20 m-6 -5 l6 5 l-6 5" fill="none" stroke="var(--greenT)" stroke-width="2"/>`}});
+ pipe.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;};
+const ro3=new ResizeObserver(drawPipe);ro3.observe(pipe);
+}
+</script>
+</body>
+</html>
